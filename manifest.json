@@ -1,0 +1,1 @@
+{"name": "Numberblocks Math Adventure", "short_name": "Math Adventure", "start_url": "./", "display": "standalone", "orientation": "landscape", "background_color": "#e4f4df", "theme_color": "#16483a", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
