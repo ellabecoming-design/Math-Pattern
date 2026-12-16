@@ -310,6 +310,6 @@ if(t.trace){let svg=t.el,m=svg.getScreenCTM();if(!m){hide();return}let sym=count
 }else{let b=t.el.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;frames=[{transform:xy(x,y+9)},{transform:xy(x,y,.88)},{transform:xy(x,y+9)}]}
 anim=hand.animate(frames,{duration,iterations:2,easing:t.trace?'linear':'ease-in-out'});shown=performance.now();current=mode+'|'+$('prompt').textContent;anim.onfinish=()=>{hide();last=performance.now()-3000};
 }
-let previous=null;setInterval(()=>{let t=targetNow(),el=t?.el;if(el!==previous){previous=el;reset()}if(!visible(el)||active.size){hide();return}if(current&&current!==mode+'|'+$('prompt').textContent)reset();if(!anim&&performance.now()-last>=5000)show(t)},150);
+let previous=null,firstTraceShown=false;setInterval(()=>{let t=targetNow(),el=t?.el;if(mode==='home')firstTraceShown=false;if(el!==previous){previous=el;reset();if(t?.trace&&!firstTraceShown&&!active.size&&visible(el)){firstTraceShown=true;show(t);return}}if(!visible(el)||active.size){hide();return}if(t?.trace&&!firstTraceShown){firstTraceShown=true;show(t);return}if(current&&current!==mode+'|'+$('prompt').textContent)reset();if(!anim&&performance.now()-last>=5000)show(t)},150);
 })();
 </script></html>
